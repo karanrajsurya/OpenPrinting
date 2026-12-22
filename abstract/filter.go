@@ -187,6 +187,8 @@ func (filter *Filter) Next() (DocumentFile, error) {
 		file.encoder, err = imgconv.NewJPEGWriter(file.output, wid, hei, model, 100)
 	case imgconv.MIMETypePNG:
 		file.encoder, err = imgconv.NewPNGWriter(file.output, wid, hei, model)
+		case imgconv.MIMETypePDF:
+		file.encoder, err = imgconv.NewPDFWriter(file.output, wid, hei, model)
 	}
 
 	if err != nil {
